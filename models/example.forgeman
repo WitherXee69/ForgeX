@@ -4,4 +4,27 @@ version = 1.0.0
 author = "WitherXee"
 licence = "Apache"
 
-[]
+[repository]
+provider = "github"
+owner = "WitherXee"
+repo = "NEXA_Shell"
+branch = "dev_unstable"
+
+[release]
+tag = "latest"
+assests = {}
+
+[requirements]
+requirements = {"Python" : "3.14"}
+python_req_file = "requirements.txt"
+
+[installation]
+[windows]
+type = "exe"
+source = ""
+destination = ""
+
+[linux]
+type = "sh"
+source = ""
+destination = ""
