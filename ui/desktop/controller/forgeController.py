@@ -44,6 +44,7 @@ class ForgeXController(QObject):
                 self.search_finished.emit([])
         else:
             self.search_finished.emit(results)
+            
 
     def load_repository(self, repository: dict):
         return self.engine.individual_repo_handler(repository)

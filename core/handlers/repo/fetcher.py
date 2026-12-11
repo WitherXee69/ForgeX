@@ -129,3 +129,15 @@ class Fetcher:
             return None
         except requests.ConnectionError:
             return self._fail(self.exception_handler.exception_no_internet_connection())
+
+    def fetch_top_repos(self):
+        try:
+            url = "https://api.github.com/search/repositories?q=stars:>1"
+            response = requests.get(url, headers=self.headers)
+            if self.validator(response):
+                data = response.json()
+                sorted_repos = sorted(data.get("items", []), key=lambda x: x.get("stargazers_count", 0), reverse=True)
+                return sorted_repos
+            return None
+        except requests.ConnectionError:
+            return self._fail(self.exception_handler.exception_no_internet_connection())
