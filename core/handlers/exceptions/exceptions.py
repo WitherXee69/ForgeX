@@ -2,6 +2,20 @@ from typing import final
 
 
 class FX_ExceptionHandler:
+    # Forgeman exceptions
+    @final
+    def exception_invalid_manifest(self):
+        return f"[red]Invalid manifest file. Please check the file and try again.[/red]"
+    @final
+    def exception_missing_required_fields(self, missing_fields):
+        return f"[red]Missing required fields in the manifest: {', '.join(missing_fields)}[/red]"
+
+
+    @final
+    def exception_invalid_predefined_paths(self):
+        return f"[red]Invalid predefined paths in the manifest. Please inform the repo owner or maintainer.[/red]"
+
+
     # GitHub API exception handler
     @final
     def exception_invalid_token(self):

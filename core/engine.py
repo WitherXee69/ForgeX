@@ -2,10 +2,10 @@ from core.handlers.repo.fetcher import Fetcher
 from core.parser import parse_input
 
 class Engine:
-    def __init__(self, context, fetcher):
+    def __init__(self, context, fetcher, resolver):
         self.context = context
         self.fetcher = fetcher
-        #self.resolver = resolver
+        self.resolver = resolver
         #self.installer = installer
 
     @property

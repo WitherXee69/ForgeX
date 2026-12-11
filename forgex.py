@@ -14,6 +14,10 @@ from core.context import Context
 from core.engine import Engine
 from core.handlers.exceptions.exceptions import FX_ExceptionHandler
 from core.handlers.repo.fetcher import Fetcher
+from core.handlers.repo.validator import Validator
+from core.handlers.repo.resolver import Resolver
+
+from utils.system import SystemUtils
 
 from config.settings import Settings
 
@@ -26,9 +30,13 @@ def main() -> int:
     settings = Settings()
     context = Context()
     exception_handler = FX_ExceptionHandler()
-    fetcher = Fetcher(settings, exception_handler)
+    system_utils = SystemUtils()
 
-    engine = Engine(context, fetcher)
+    fetcher = Fetcher(settings, exception_handler)
+    validator = Validator(context, system_utils, exception_handler)
+    resolver = Resolver(context, fetcher, validator)
+
+    engine = Engine(context, fetcher, resolver)
 
     fxController = ForgeXController(engine=engine, context=context)
 

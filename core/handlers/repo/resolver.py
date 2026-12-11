@@ -4,6 +4,7 @@ class Resolver:
         self.fetcher = fetcher
         self.validator = validator
 
+
     def resolver(self):
         releases = self.fetcher.fetch_releases(self.context.repo_data['owner']['login'], 
                                                self.context.repo_data['name'])

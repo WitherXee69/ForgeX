@@ -28,3 +28,53 @@ destination = ""
 type = "sh"
 source = ""
 destination = ""
+
+
+// for testing
+[predefined_variables]
+custom_paths = true
+[predefined_variables.win]
+temp_dir = "C:\\tmp\\nexa_shell"
+install_dir = "C:\\Program Files\\NEXA Shell"
+
+[predefined_variables.linux]
+temp_dir = "/tmp/nexa_shell"
+install_dir = "/usr/local/nexa_shell"
+
+# Operation 1: Create a temporary directory for downloading and extracting the NEXA Shell files.
+[[operations]]
+name = "Create temporary directory"
+action = "create_dir"
+path = "{temp_dir}"
+
+# Operation 2: Download the NEXA Shell zip file from the specified GitHub repository.
+[[operations]]
+name = "Create installation directory"
+action = "create_dir"
+path = "{install_dir}"
+
+# Operation 3: Extract the downloaded NEXA Shell zip file into the installation directory.
+[[operations]]
+name = "Download NEXA Shell"
+action = "download"
+asset = "NEXA-Shell-v1.0.0.zip"
+destination = "{temp_dir}/NEXA-Shell-v1.0.0.zip"
+
+# Operation 4: Extract the contents of the downloaded zip file into the installation directory.
+[[operations]]
+name = "Extract NEXA Shell"
+action = "extract"
+source = "{temp_dir}/NEXA-Shell-v1.0.0.zip"
+destination = "{install_dir}"
+
+# Operation 5: Clean up the temporary directory after extraction to free up space.
+[[operations]]
+name = "Clean up temporary directory"
+action = "delete_dir"
+path = "{temp_dir}"
+
+# Operation 6: Display a message indicating that the installation of NEXA Shell has been completed successfully.
+[[operations]]
+name = "Complete installation"
+action = "message"
+message = "NEXA Shell has been successfully installed in {install_dir}."
