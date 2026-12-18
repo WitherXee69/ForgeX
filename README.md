@@ -6,7 +6,7 @@ ForgeX is a GitHub-powered repository discovery and installation project from Wi
 
 ## Current interface
 
-ForgeX uses a **PySide6 desktop GUI**.
+ForgeX uses a **PySide6 desktop GUI**, styled with the **CYBER SAKURA** design (Design Studio, Theme Pack 150). Theme tokens live in `ui/desktop/theme/tokens.py`, the QSS is generated from them at start-up (`ui/desktop/theme/stylesheet.py`), and the bundled Zen Kaku Gothic New / JetBrains Mono fonts live in `ui/desktop/assets/fonts/`. Change `HUE` in `tokens.py` to re-brand the accent colours.
 
 The application is organized into separate layers:
 
@@ -88,7 +88,7 @@ ForgeX/
 ├── models/
 │   └── example.forgeman    # Early manifest example
 ├── ui/
-│   └── desktop/            # PySide6 interface, controller, pages and styles
+│   └── desktop/            # PySide6 interface: theme tokens, widgets, pages, controller
 ├── forgex.py               # Application entry point
 └── requirements.txt
 ```
@@ -106,6 +106,11 @@ The next development priorities are:
 7. Add background execution, progress reporting, cancellation, and end-to-end tests.
 
 ForgeX is not ready for a production release yet. Features and the manifest format may change as development progresses.
+
+## Credits
+
+- **Backend** — the engine, GitHub fetcher, input parsing, release/manifest handlers and error handling were built by the **WitherXee** at **Withering Studios**.
+- **Frontend** — the PySide6 desktop interface (CYBER SAKURA theme, widgets, pages, animations, and the Qt controller/worker layer that keeps the UI responsive) was built with **Sixth**, an AI coding agent.
 
 ---
 

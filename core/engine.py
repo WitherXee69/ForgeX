@@ -28,6 +28,12 @@ class Engine:
             "tags": repo.get("tags", []),
         }
 
+    def popular_repositories(self, limit=50):
+        repositories = self.fetcher.fetch_top_repos(limit=limit)
+        if not isinstance(repositories, list):
+            return []
+        return [self._repository_summary(repo) for repo in repositories]
+
     def handler(self, input_str):
         owner, repo = parse_input(input_str)
 

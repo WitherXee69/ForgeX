@@ -9,6 +9,7 @@ class Fetcher:
         self.headers = {"Accept": "application/vnd.github.v3+json"}
         self.exception_handler = exception_handler
         self.last_error = None
+        self.timeout = 15
         self.set_token(self.settings.git_token)
 
     def set_token(self, token):
@@ -130,14 +131,22 @@ class Fetcher:
         except requests.ConnectionError:
             return self._fail(self.exception_handler.exception_no_internet_connection())
 
-    def fetch_top_repos(self):
+    def fetch_top_repos(self, limit=50):
         try:
-            url = "https://api.github.com/search/repositories?q=stars:>1"
-            response = requests.get(url, headers=self.headers)
+            url = "https://api.github.com/search/repositories"
+            params = {
+                "q": "stars:>1",
+                "sort": "stars",
+                "order": "desc",
+                "per_page": limit,
+            }
+            response = requests.get(url, headers=self.headers, params=params, timeout=self.timeout)
             if self.validator(response):
                 data = response.json()
-                sorted_repos = sorted(data.get("items", []), key=lambda x: x.get("stargazers_count", 0), reverse=True)
-                return sorted_repos
+                items = data.get("items", [])
+                return items if isinstance(items, list) else []
             return None
         except requests.ConnectionError:
             return self._fail(self.exception_handler.exception_no_internet_connection())
+        except requests.Timeout:
+            return self._fail(self.exception_handler.exception_unexpected_error("Timeout", "Request timed out"))
